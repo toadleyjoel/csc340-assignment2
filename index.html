@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Gallery</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" 
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        .character-card { transition: transform 0.2s; }
+        .character-card:hover { transform: scale(1.02); }
+        .card-img-top { height: 250px; object-fit: cover; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Sanrio Holder</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="details.html">Details</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="new-character-form.html">Add Character</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+<!--I Googled this, went through Bootstrap's website,
+and "watched" a YouTube video on it so if it's sloppy that's on me.-->
+
+    <div class="container">
+        <div class="row mb-4 align-items-center">
+            <div class="col-md-6">
+                <h1 class="display-5">Character Gallery</h1>
+                <p class="text-muted">Explore the Sanrio lineup.</p>
+            </div>
+            <div class="col-md-6">
+                <input type="text" id="searchInput" class="form-control form-control-lg" placeholder="Search by name or universe..." onkeyup="filterCharacters()">
+            </div>
+        </div>
+
+        <div class="row g-4" id="characterGrid">
+            
+            <div class="col-md-4 col-sm-6 character-item">
+                <div class="card h-100 character-card shadow-sm">
+                    <img src="https://www.sanrio.co.jp/wp-content/uploads/2022/06/mv-hellokitty.png" class="card-img-top" alt="Hello Kitty">
+                    <div class="card-body">
+                        <h5 class="card-title">Hello Kitty</h5>
+                        <h6 class="card-subtitle mb-2 text-danger">Universe: Hello Kitty</h6>
+                        <p class="card-text">Her real name is Kitty White. She is a bright and kind girl.</p>
+                        <ul class="list-group list-group-flush mb-3">
+                            <li class="list-group-item"><small><strong>Home:</strong> London, England</small></li>
+                            <li class="list-group-item"><small><strong>Features:</strong> Five apples tall, three apples heavy.</small></li>
+                        </ul>
+                        <a href="details.html" class="btn btn-outline-dark w-100">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 character-item">
+                <div class="card h-100 character-card shadow-sm">
+                    <img src="https://www.sanrio.co.jp/wp-content/uploads/2022/06/mv-cinnamon.png" class="card-img-top" alt="Cinnamoroll">
+                    <div class="card-body">
+                        <h5 class="card-title">Cinnamoroll</h5>
+                        <h6 class="card-subtitle mb-2 text-primary">Universe: Cinnamoroll</h6>
+                        <p class="card-text">A white male puppy who was born on a cloud in the distant sky.</p>
+                        <ul class="list-group list-group-flush mb-3">
+                            <li class="list-group-item"><small><strong>Home:</strong> Cafe Cinnamon</small></li>
+                            <li class="list-group-item"><small><strong>Features:</strong> Cinnamon Roll-shaped tail.</small></li>
+                        </ul>
+                        <a href="details.html" class="btn btn-outline-dark w-100">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 character-item">
+                <div class="card h-100 character-card shadow-sm">
+                    <img src="https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-pompompurin.png" class="card-img-top" alt="Pompompurin">
+                    <div class="card-body">
+                        <h5 class="card-title">Pompompurin</h5>
+                        <h6 class="card-subtitle mb-2 text-warning">Universe: Pompompurin</h6>
+                        <p class="card-text">A golden retriever boy whose trademark is a dark brown beret.</p>
+                        <ul class="list-group list-group-flush mb-3">
+                            <li class="list-group-item"><small><strong>Home:</strong> Basket in his sister-owner's house.</small></li>
+                            <li class="list-group-item"><small><strong>Features:</strong> Yellow fur, brown hat, "cute butthole." (He's a dog, okay?)</small></li>
+                        </ul>
+                        <a href="details.html" class="btn btn-outline-dark w-100">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 character-item">
+                <div class="card h-100 character-card shadow-sm">
+                    <img src="https://www.sanrio.co.jp/wp-content/uploads/2022/06/mv-keroppi.png" class="card-img-top" alt="Keroppi">
+                    <div class="card-body">
+                        <h5 class="card-title">Kerokerokeroppi</h5>
+                        <h6 class="card-subtitle mb-2 text-success">Universe: Keroppi / Hapidanbui</h6>
+                        <p class="card-text">A male frog who is good at singing.</p>
+                        <ul class="list-group list-group-flush mb-3">
+                            <li class="list-group-item"><small><strong>Home:</strong> Kero Kero House on an island in Donut Pond</small></li>
+                            <li class="list-group-item"><small><strong>Features:</strong> Not good at swimming, but good at the crawl.</small></li>
+                        </ul>
+                        <a href="details.html" class="btn btn-outline-dark w-100">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-sm-6 character-item">
+                <div class="card h-100 character-card shadow-sm">
+                    <img src="https://www.sanrio.co.jp/wp-content/uploads/2022/06/list-pochacco.png" class="card-img-top" alt="Pochacco">
+                    <div class="card-body">
+                        <h5 class="card-title">Pochacco</h5>
+                        <h6 class="card-subtitle mb-2">Universe: Pochacco / Hapidanbui</h6>
+                        <p class="card-text">A male dog who loves taking detours for walks.</p>
+                        <ul class="list-group list-group-flush mb-3">
+                            <li class="list-group-item"><small><strong>Home:</strong> Ugisu Alley, Fuwa Fuwa Town</small></li>
+                            <li class="list-group-item"><small><strong>Features:</strong> He's curious, clumsy, and a little nosy.</small></li>
+                        </ul>
+                        <a href="details.html" class="btn btn-outline-dark w-100">View Details</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function filterCharacters() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let cards = document.getElementsByClassName('character-item');
+            
+            for (let i = 0; i < cards.length; i++) {
+                let text = cards[i].innerText.toLowerCase();
+                if (text.includes(input)) {
+                    cards[i].style.display = "";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
